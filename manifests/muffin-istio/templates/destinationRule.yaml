@@ -1,0 +1,18 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: {{ .Values.DestinationRule.outer.name }}
+  namespace: {{ .Values.namespace }}
+spec:
+  host: {{ .Values.DestinationRule.outer.host }}
+  trafficPolicy:
+    tls:
+      mode: {{ .Values.DestinationRule.currency.mode }}
+  subsets:
+    - name: v1
+      labels:
+        version: v1
+      trafficPolicy:
+        connectionPool:
+          tcp:
+            maxConnections: {{ .Values.DestinationRule.currency.maxConn }}

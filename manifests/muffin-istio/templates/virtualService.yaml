@@ -1,0 +1,24 @@
+# Source: muffin-istio/templates/virtual-service-wallet.yaml 
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ .Values.virtualService.muffinWallet.hostName }}
+  namespace: {{ .Values.namespace }}
+spec:
+  hosts:
+    - {{ .Values.virtualService.muffinWallet.host }}
+  gateways:
+    - {{ .Values.gateway.name }}
+  http:
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: {{ .Values.virtualService.muffinWallet.hostName }}
+            port:
+              number: {{ .Values.virtualService.muffinWallet.port }}
+      timeout: {{ .Values.virtualService.muffinWallet.timeout }}
+      retries:
+        attempts: {{ .Values.virtualService.muffinWallet.attempts }}
+        perTryTimeout: {{ .Values.virtualService.muffinWallet.perTryTimeout }}

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: muffin-wallet-env
+  namespace: muffin
+data:
+  JDK_JAVA_OPTIONS: {{ .Values.JDK_JAVA_OPTIONS }}

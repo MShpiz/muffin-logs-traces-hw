@@ -1,0 +1,10 @@
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: {{ .Values.DestinationRule.currency.name }}
+  namespace: {{ .Values.namespace }}
+spec:
+  host: {{ .Values.DestinationRule.currency.name }}
+  trafficPolicy:
+    tls:
+      mode: {{ .Values.DestinationRule.currency.mode }}

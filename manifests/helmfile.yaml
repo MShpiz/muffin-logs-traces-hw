@@ -1,0 +1,10 @@
+releases:
+  - name: muffin-wallet
+    namespace: default
+    chart: muffin-wallet
+  - name: muffin-currency
+    namespace: default
+    chart: muffin-currency
+  - name: muffin-istio
+    namespace: default
+    chart: muffin-istio

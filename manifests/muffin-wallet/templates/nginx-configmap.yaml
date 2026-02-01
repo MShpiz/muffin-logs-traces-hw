@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: muffin
+  name: {{ .Values.nginxConfig.name }}
+data:
+  nginx.conf : |
+    events {
+    }
+
+    http {
+        server {
+            listen 80;
+            location /logs {
+                alias /usr/share/nginx/html;
+                autoindex on;
+            }
+        }
+    }

@@ -1,0 +1,9 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: wallet-to-currency
+  namespace: {{ .Values.namespace }}
+spec:
+  selector:
+    matchLabels:
+      app: muffin-currency

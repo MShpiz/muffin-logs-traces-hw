@@ -1,0 +1,53 @@
+namespace: muffin
+
+AuthPolicy:
+  walletToCurrency:
+    app: muffin-currency
+    action: ALLOW
+    principals: ["cluster.local/ns/muffin/sa/muffin-sa"]
+
+DestinationRule:
+  currency:
+    name: muffin-wallet
+    mode: ISTIO_MUTUAL
+  outer:
+    name: muffin-rule
+    host: muffin-wallet
+    mode: ISTIO_MUTUAL
+    maxConn: 10
+  postgres:
+    name: external-postgres
+    mode: DISABLE
+    host: host.minikube.internal
+
+gateway:
+  name: muffin-gateway
+  port:
+    number: 80
+    name: http
+    protocol: HTTP
+  host: "muffin-wallet.ru"
+
+jaeger:
+  port: 16685
+
+serviceEntry:
+  port: 5433
+  protocol: TCP
+  location: MESH_EXTERNAL
+  resolution: DNS
+  host: "host.minikube.internal"
+
+virtualService:
+  muffinWallet:
+    host: "muffin-wallet.ru"
+    hostName: muffin-wallet
+    port: 80
+    timeout: 10s
+    attempts: 3
+    perTryTimeout: 10s
+  walletCurrency:
+    host: muffin-currency
+    timeout: 10s
+    attempts: 3
+    perTryTimeout: 10s

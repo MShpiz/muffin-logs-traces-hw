@@ -1,0 +1,17 @@
+# Source: muffin-istio/templates/virtual-service-wallet.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: {{ .Values.virtualService.walletCurrency.host }}
+  namespace: {{ .Values.namespace }}
+spec:
+  hosts:
+    - {{ .Values.virtualService.walletCurrency.host }}
+  http:
+    - route:
+        - destination:
+            host: {{ .Values.virtualService.walletCurrency.host }}
+      timeout: {{ .Values.virtualService.walletCurrency.timeout }}
+      retries:
+        attempts: {{ .Values.virtualService.walletCurrency.attempts }}
+        perTryTimeout: {{ .Values.virtualService.walletCurrency.perTryTimeout }}

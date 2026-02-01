@@ -1,0 +1,10 @@
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: {{ .Values.DestinationRule.postgres.name }}
+  namespace: {{ .Values.namespace }}
+spec:
+  host: {{ .Values.DestinationRule.postgres.host }}
+  trafficPolicy:
+    tls:
+      mode: {{ .Values.DestinationRule.postgres.mode }}

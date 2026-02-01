@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "muffin"
+    metrics_path: "/actuator/prometheus" # по умолчанию prometheus скрепит /metrics
+    static_configs:
+      - targets: ['muffin-wallet.ru']

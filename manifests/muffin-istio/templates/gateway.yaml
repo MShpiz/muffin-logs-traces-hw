@@ -1,0 +1,15 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: {{ .Values.gateway.name }}
+  namespace:  {{ .Values.namespace }}
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  {{- with .Values.gateway.port }}
+  - port:
+      {{- toYaml . | nindent 6 }}
+  {{- end }}
+    hosts:
+      - {{ .Values.gateway.host }}

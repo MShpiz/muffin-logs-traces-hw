@@ -1,0 +1,14 @@
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: muffin-postgres
+  namespace: {{ .Values.namespace }}
+spec:
+  hosts:
+    - {{ .Values.serviceEntry.host }}
+  ports:
+    - number: {{ .Values.serviceEntry.port }}
+      name: postgres
+      protocol: {{ .Values.serviceEntry.protocol }}
+  location: {{ .Values.serviceEntry.location }}
+  resolution: {{ .Values.serviceEntry.resolution }}
